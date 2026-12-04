@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Zone Aviation Website</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Condensed:ital,wght@0,700;1,800;1,900&family=Roboto+Mono:wght@500&display=swap">
+<style>
+/* Layout: navy runway bands for the big moments, cool white ground for reading; fleet shown as aircraft data plates. Single brand look, light by choice. */
+:root{
+  --navy:#232B44; --navy-2:#1A2035; --teal:#007C99; --sky:#3ABAD1; --ink:#1A1919;
+  --ground:#F3F6F8; --paper:#FFFFFF; --line:#D8E0E6; --muted:#5A6577; --on-navy:#E9EEF5; --on-navy-muted:#A9B4C6;
+  --flag-bg:#FFF4C2; --flag-fg:#5C4300; --flag-line:#E9C445;
+  --display:'Roboto Condensed','Arial Narrow',Arial,sans-serif;
+  --body:'Roboto',Arial,sans-serif;
+  --mono:'Roboto Mono',ui-monospace,Menlo,monospace;
+  --wrap:1160px; color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;text-wrap:balance;margin:0;color:var(--navy)}
+h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+h3{font-size:1.35rem;font-weight:800}
+p{margin:0;max-width:65ch}
+.eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.lede{font-size:1.15rem;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:14px}
+section{padding-block:72px}
+.band{background:var(--navy);color:var(--on-navy)}
+.band h1,.band h2,.band h3{color:#fff}
+.band .eyebrow{color:var(--sky)}
+.band .lede,.band p{color:var(--on-navy)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 .95rem/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:15px 22px;border-radius:3px;border:2px solid var(--teal);background:var(--teal);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{background:#00687F;border-color:#00687F}
+.btn.ghost{background:transparent;color:var(--teal)}
+.band .btn.ghost,.hero .btn.ghost{color:#fff;border-color:var(--sky)}
+.airport .eyebrow{color:var(--sky)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* header */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo{display:block;width:190px}
+nav.main{display:flex;align-items:center;gap:4px}
+nav.main a{font:700 .9rem/1 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--navy);text-decoration:none;padding:12px 12px;border-bottom:3px solid transparent}
+nav.main a[aria-current="page"]{border-bottom-color:var(--sky)}
+nav.main a.btn{color:#fff;border-bottom:2px solid var(--teal);margin-left:10px;padding:12px 16px}
+.menu-btn{display:none;background:none;border:2px solid var(--navy);border-radius:3px;font:700 .85rem var(--body);text-transform:uppercase;color:var(--navy);padding:9px 12px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+  nav.main.open{display:flex}
+  nav.main a.btn{margin:8px 0 0;justify-content:center}
+}
+.idents{background:var(--navy-2);color:var(--on-navy-muted);font:500 .74rem/1 var(--mono);letter-spacing:.1em}
+.idents .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:8px}
+.idents b{color:var(--sky);font-weight:500}
+
+/* hero */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/discovery.jpg) center 60%/cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--navy) 22%,rgba(35,43,68,.55) 62%,rgba(35,43,68,.2))}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:22px;padding-block:84px 72px}
+.hero h1{color:#fff;max-width:14ch}
+.hero h1 em{color:var(--sky);font-style:italic}
+.promise{font:500 .9rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+.hero .lede{color:var(--on-navy);max-width:52ch}
+.hero-logo{width:min(360px,80%);filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+
+/* cards & grids */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .more{margin-top:auto;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.05em;font-size:.88rem}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media (max-width:820px){.split{grid-template-columns:1fr;gap:28px}}
+.photo{border-radius:4px;overflow:hidden;aspect-ratio:3/2;max-width:100%}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* airport plates */
+.airport{background:var(--navy);color:var(--on-navy);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.airport .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:24px 24px 0}
+.airport .code{font:500 2.4rem/1 var(--mono);color:#fff;letter-spacing:.04em}
+.airport .mark{width:110px;opacity:.95}
+.airport .body{padding:16px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.airport h3{color:#fff}
+.airport .rw{font:500 .8rem/1.4 var(--mono);color:var(--sky);letter-spacing:.06em}
+.airport a{color:var(--sky)}
+.airport .phone{font:700 1.2rem var(--body);color:#fff}
+
+/* fleet data plates */
+.fleet{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.plane{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.plane .pic{aspect-ratio:3/2;background:var(--line);max-width:100%}
+.plane .pic img{width:100%;height:100%;object-fit:cover}
+.plane .nopic{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0B2A5B;color:#fff;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.plane .nopic img{width:55%;height:auto;object-fit:contain}
+.plane .meta{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tail{font:500 .8rem/1 var(--mono);letter-spacing:.12em;color:var(--teal)}
+.plane h3{font-size:1.25rem}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.88rem;color:var(--muted);margin:0}
+.spec dt{font:500 .72rem/1.9 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.spec dd{margin:0;color:var(--ink)}
+.rates{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:12px;gap:8px;font-variant-numeric:tabular-nums}
+.rates div{display:flex;flex-direction:column}
+.rates span{font:500 .7rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.rates strong{font:700 1.35rem/1.2 var(--body);color:var(--navy)}
+.rates small{font-size:.8rem;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 .82rem/1 var(--body);letter-spacing:.04em;text-transform:uppercase;background:var(--paper);color:var(--navy);border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* tables */
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--ground)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700;color:var(--navy);background:var(--ground)}
+details.est{background:var(--paper);border:1px solid var(--line);border-radius:4px}
+details.est summary{cursor:pointer;padding:18px 20px;font:800 italic 1.15rem var(--display);text-transform:uppercase;color:var(--navy);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+details.est summary span{font:500 .85rem var(--mono);font-style:normal;color:var(--teal)}
+details.est .inner{padding:0 20px 20px;display:flex;flex-direction:column;gap:14px}
+details.est table{min-width:520px}
+.fine{font-size:.85rem;color:var(--muted)}
+
+/* faq */
+.faq{display:grid;gap:10px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 20px}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--navy)}
+.faq details p{padding-bottom:16px}
+
+/* alumni */
+.alum{border:2px dashed var(--line);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.alum .ph{aspect-ratio:1;max-width:100%;background:var(--ground);border-radius:50%;width:84px;display:grid;place-items:center;font:500 .7rem var(--mono);color:var(--muted)}
+
+/* form */
+form.req{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:28px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+form.req .full{grid-column:1/-1}
+@media (max-width:640px){form.req{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:6px;font:700 .82rem var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--navy);min-width:0}
+input,select,textarea{font:400 1rem var(--body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:3px;padding:12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.sent{grid-column:1/-1;background:var(--ground);border-left:4px solid var(--teal);padding:14px 16px}
+
+/* footer */
+footer{background:var(--navy-2);color:var(--on-navy-muted);font-size:.92rem}
+footer .wrap{display:grid;gap:32px;grid-template-columns:1.2fr 1fr 1fr;padding-block:52px 36px}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+footer h4{margin:0 0 8px;font:500 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+footer a{color:#fff}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:.8rem}
+
+/* review flags (preview only) */
+.flag{display:none}
+body.review .flag{display:block;background:var(--flag-bg);color:var(--flag-fg);border:1px solid var(--flag-line);border-radius:3px;padding:8px 12px;font:500 .82rem/1.45 var(--body);max-width:none}
+body.review .flag::before{content:"Needs Triston · ";font-weight:700}
+body.review .flag.vedda::before{content:"Vedda to-do · "}
+.review-toggle{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--flag-bg);color:var(--flag-fg);border:1.5px solid var(--flag-line);border-radius:999px;font:700 .8rem var(--body);padding:10px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.view[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+
+
+<header class="site">
+  <div class="idents"><div class="wrap"><span><b>KLPR</b> Lorain County Regional · Elyria</span><span><b>KBKL</b> Burke Lakefront · Cleveland</span></div></div>
+  <div class="wrap hbar" style="position:relative">
+    <a href="#home" aria-label="Zone Aviation home"><img class="logo" src="img/za-full-color.png" alt="Zone Aviation"></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#learn-to-fly">Learn to Fly</a>
+      <a href="#rent-own">Rent &amp; Own</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="#contact" data-topic="Discovery flight">Discovery Flight</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view" id="v-home">
+  <section class="hero">
+    <div class="wrap">
+      <img class="hero-logo" src="img/za-full-color-outline-t.png" alt="">
+      <div class="promise">Safety | Experience | Results</div>
+      <h1>Fly into the <em>Zone!</em></h1>
+      <p class="lede">Northeast Ohio's flight school and aircraft management company since 1997. Train, rent and fly out of Lorain County Regional and Burke Lakefront.</p>
+      <div class="row">
+        <a class="btn" href="#contact" data-topic="Discovery flight">Book a discovery flight</a>
+        <a class="btn ghost" href="#learn-to-fly">See training costs</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:32px">
+      <div class="stack">
+        <div class="eyebrow">What we do</div>
+        <h2>Your hub for flying in Northeast Ohio</h2>
+      </div>
+      <div class="grid g3">
+        <div class="card"><div class="eyebrow">Learn to fly</div><h3>Flight training</h3><p>Sport, private, instrument and commercial, with career instructors, a full-motion Redbird and a Level IV simulator, and King Schools ground school.</p><a class="more" href="#learn-to-fly">Training &amp; costs →</a></div>
+        <div class="card"><div class="eyebrow">Rent</div><h3>Aircraft rental</h3><p>Thirteen ready-to-fly aircraft, from a light-sport CTLS and Piper Warriors to Cirrus SR22s and a twin-engine Travel Air.</p><a class="more" href="#rent-own">See the fleet →</a></div>
+        <div class="card"><div class="eyebrow">Own</div><h3>Purchase &amp; management</h3><p>Certified Cirrus and Flight Design dealer. Buying, selling and total aircraft management, so all you do is fly.</p><a class="more" href="#rent-own" data-jump="own">Buy or manage →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="stack">
+        <div class="eyebrow">Your first lesson</div>
+        <h2>15 minutes on the ground. 30 in the air. Your hands on the controls.</h2>
+        <p>A discovery flight is a real lesson with an FAA Certificated Flight Instructor. Preflight the airplane, take off, and fly climbs, turns and descents while you see local landmarks from the air. It makes a great gift, too.</p>
+        <div class="row"><a class="btn" href="#contact" data-topic="Discovery flight">Request a discovery flight</a><a class="btn ghost" href="#contact" data-topic="Gift certificate">Gift certificate</a></div>
+      </div>
+      <div class="photo"><img src="img/n821be.jpg" alt="Piper Warrior N821BE on the ramp"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:28px">
+      <div class="stack"><div class="eyebrow">Two airports</div><h2>Fly from Elyria or downtown Cleveland</h2></div>
+      <div class="grid g2" id="homeAirports"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+        <div class="stack" style="gap:6px"><div class="eyebrow">Zone Alumni</div><h3>Meet the pilots who trained here</h3></div>
+        <a class="btn ghost" href="#about" data-jump="alumni">See our alumni</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LEARN TO FLY ================= -->
+<div class="view" id="v-learn-to-fly" hidden>
+  <section class="band">
+    <div class="wrap stack">
+      <div class="eyebrow">Learn to fly</div>
+      <h1>Start with one flight</h1>
+      <p class="lede">Whether you want to fly for fun or fly for a living, every path here starts the same way: a discovery flight with one of our instructors.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <div class="stack">
+        <div class="eyebrow">Discovery flight</div>
+        <h2>What happens on a discovery flight</h2>
+        <p>A discovery flight includes 15 minutes of pre- and post-flight instruction and 30 minutes flying with an FAA Certificated Flight Instructor (CFI). Your instructor first walks you through a preflight inspection, where you'll learn the airplane's parts and flight controls. Then it's time to fly.</p>
+        <p>Once you're airborne, you'll fly basic maneuvers such as straight-and-level flight, climbs, descents and turns, all from the pilot's seat, and see local landmarks from the air. You can log the lesson in a pilot logbook (available for purchase), ask your instructor anything about training, and sign up for more lessons.</p>
+        <p><strong>Gift certificates</strong> are available at both airports, and we can take your card over the phone and mail the certificate. Great for birthdays, holidays, graduations or just for fun.</p>
+        <div class="row"><a class="btn" href="#contact" data-topic="Discovery flight">Request a discovery flight</a><a class="btn ghost" href="#contact" data-topic="Gift certificate">Request a gift certificate</a></div>
+        <p class="flag">Discovery flight price is not on the current site. Add it here, or keep "call for pricing"?</p>
+      </div>
+      <div class="stack">
+        <div class="photo"><img src="img/discovery.jpg" alt="Training aircraft at sunset"></div>
+        <div class="faq" id="faq"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap stack" style="gap:24px">
+      <div class="stack"><div class="eyebrow">Training paths</div><h2>What will it cost?</h2>
+        <p>Cost depends on how often you fly and what kind of flying you want to do. Flying more often keeps the skills fresh; flying in clouds or professionally takes more training. All listed prices include applicable taxes.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>I want to fly…</th><th>Certificate</th><th class="num">Low estimate</th><th class="num">High estimate</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td>For fun, during the day, in good weather, with no more than one passenger</td><td><strong>Sport pilot</strong></td><td class="num">$10,000</td><td class="num">$14,000</td><td>1–2 months</td></tr>
+          <tr><td>For fun or business, with more passengers and in many more conditions</td><td><strong>Private pilot</strong></td><td class="num">$12,000</td><td class="num">$16,000</td><td>3–4 months</td></tr>
+          <tr><td>In clouds and other weather that isn't ideal</td><td><strong>Instrument rating</strong></td><td class="num">$8,000</td><td class="num">$12,000</td><td>As few as a couple of weeks</td></tr>
+          <tr><td>Professionally, as a flight instructor, airline pilot or other paid career</td><td><strong>Commercial pilot</strong></td><td class="num">$6,000</td><td class="num">$10,000</td><td>As few as a couple of weeks</td></tr>
+        </tbody></table></div>
+      <p class="flag">Waiting on your cost breakdown per license. Until then these are your old Costs page numbers, at the old Warrior rate. Keep or update? Two don't match on the current site: Private range starts at $12,000 but the itemized estimate below totals $11,380, and the simulator package is $800 in one column and $700 in the other.</p>
+      <div class="stack" id="estimates"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap grid g2" style="gap:48px">
+      <div class="stack">
+        <div class="eyebrow">Ground school</div>
+        <h2>King Schools "Get It All"</h2>
+        <p>Complete ground school and test prep for the Private Pilot and Instrument Rating: online exam prep, practical test (oral and flight) prep, and skills courses from risk management to night flying, plus lifetime access to the King Schools online aviation library.</p>
+      </div>
+      <div class="stack">
+        <div class="eyebrow">Simulators</div>
+        <h2>Train before the sky</h2>
+        <p>A full-motion Redbird at KLPR (Avidyne, G1000 and analog panels) and a Precision Flight Controls Level IV AATD at KBKL. Simulator time counts toward your certificate: up to 2.5 hours for Private, 20 for Instrument and 50 for Commercial.</p>
+        <a class="btn ghost" href="#rent-own" data-jump="sims" style="align-self:flex-start">Simulator rates</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <div class="stack">
+        <div class="eyebrow">Youth program · KBKL</div>
+        <h2>Youth Aviator Camp</h2>
+        <p>Campers explore aviation and aerospace firsthand: how airplanes fly and the careers behind them. Every camper can fly in an aircraft and fly a full-cockpit simulator. Camp runs at our Burke Lakefront location.</p>
+        <p>Call <strong>(216) 333-1537</strong> for camp dates, or follow the camp on <a href="https://www.facebook.com/zoneaviators/" target="_blank" rel="noopener">Facebook</a>.</p>
+        <p class="flag">No camp dates yet, so none are shown. Prices below are from the current site. Still right?</p>
+      </div>
+      <div class="grid" style="gap:16px">
+        <div class="card"><div class="eyebrow">Beginners &amp; pre-teens</div><h3>The Aviator</h3><p>For students with little or no aviation experience. Aviation basics and aerodynamics through hands-on activities, guest speakers, site tours, a simulator session and an airplane flight. Includes daily snacks, Thursday lunch, a t-shirt and a logbook.</p><p><strong>$389</strong></p></div>
+        <div class="card"><div class="eyebrow">Advanced &amp; older teens</div><h3>The Senior Aviator</h3><p>A hands-on introduction to private pilot ground school: speed, distance, fuel and wind with a flight computer, instruments and chart skills, plus a simulator lesson and a flight lesson. Includes snacks, Thursday lunch, t-shirt, logbook, E6B, charts and plotter.</p><p><strong>$489</strong></p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= RENT & OWN ================= -->
+<div class="view" id="v-rent-own" hidden>
+  <section class="band">
+    <div class="wrap stack">
+      <div class="eyebrow">Rent &amp; own</div>
+      <h1>The fleet</h1>
+      <p class="lede">Piper, Cirrus, Flight Design and Beechcraft, based at both airports. Members save on every hour.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:24px">
+      <p class="flag">Rates are from your new rate sheet (11/23). The Cherokee 235 (N8596W) needs a photo.</p>
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div class="filters" role="group" aria-label="Filter by airport">
+          <button class="chip" aria-pressed="true" data-f="all">All aircraft</button>
+          <button class="chip" aria-pressed="false" data-f="KLPR">KLPR · Elyria</button>
+          <button class="chip" aria-pressed="false" data-f="KBKL">KBKL · Cleveland</button>
+        </div>
+        <p class="fine">Hourly wet rates. Non-member / member. Prices include fuel surcharges, which are subject to change.</p>
+      </div>
+      <div class="fleet" id="fleet"></div>
+      <div class="card" style="flex-direction:row;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center">
+        <div class="stack" style="gap:6px"><h3>Annual membership</h3><p>$600 a year for the Warriors and the CTLS, $800 for the Arrow, Cherokee 235, Cirrus and Travel Air. Members get the lower hourly rate.</p></div>
+        <div class="row" style="gap:12px;flex-wrap:wrap"><a class="btn" href="https://www.flightcircle.com/v1/" target="_blank" rel="noopener">Book online</a><a class="btn ghost" href="#contact" data-topic="Rental or checkout">Schedule a checkout</a></div>
+      </div>
+      <p class="flag vedda">"Book online" goes to Flight Circle. Swap in Zone's own Flight Circle link when Triston sends it.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="sims">
+    <div class="wrap stack" style="gap:24px">
+      <div class="stack"><div class="eyebrow">Simulators</div><h2>Simulator rates</h2></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Simulator</th><th>Airport</th><th>Equipment</th><th class="num">Hourly non-member</th><th class="num">Hourly member</th><th>Unlimited packages (non-member / member)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Redbird AATD</strong><br><span class="fine">Full motion</span></td><td>KLPR</td><td>Certified for instrument and recurrent training. Avidyne, G1000 and analog panels.</td><td class="num">$85</td><td class="num">$75</td><td>1 year: $1,000 / $800</td></tr>
+          <tr><td><strong>Precision Flight Controls AATD</strong><br><span class="fine">FAA Level IV</span></td><td>KBKL</td><td>Certified for instrument and recurrent training. Analog panel, Garmin 430.</td><td class="num">$85</td><td class="num">$75</td><td>1 month: $200 / $175<br>3 months: $300 / $275<br>6 months: $550 / $500</td></tr>
+        </tbody></table></div>
+      <p class="fine">Initial simulator checkout is one hour of instruction. Simulator time is available during airport hours.</p>
+      <div class="stack" style="margin-top:12px"><div class="eyebrow">Instruction</div><h2>Instruction rates</h2></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Instruction</th><th class="num">Flight, ground and simulator</th></tr></thead>
+        <tbody>
+          <tr><td>Primary instruction, flight review, aircraft checkout</td><td class="num">$65/hour</td></tr>
+          <tr><td>Instrument, commercial, CFI and CFII instruction</td><td class="num">$75/hour</td></tr>
+          <tr><td>Advanced and multi-engine instruction</td><td class="num">$80/hour</td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band" id="own">
+    <div class="wrap grid g2" style="gap:48px">
+      <div class="stack">
+        <div class="eyebrow">Aircraft purchase</div>
+        <h2>Buy or sell with a certified dealer</h2>
+        <p>Zone Aviation is a certified dealer for Cirrus and Flight Design, and we can find any aircraft for anyone, new or pre-owned. We handle the details from start to finish.</p>
+        <div class="grid g2" style="gap:16px">
+          <div><div class="eyebrow">Cirrus</div><p>SR20 · SR22 · SR22T · Vision Jet</p></div>
+          <div><div class="eyebrow">Flight Design</div><p>CTLS · CTLSi · CTLS C4 · CTLS Club</p></div>
+        </div>
+        <p class="flag">Per your 11/23 note this section stays unpublished at launch. Send a plane's photos, specs and price when you have one to list.</p>
+        <a class="btn" href="#contact" data-topic="Aircraft purchase or management" style="align-self:flex-start">Talk to us about buying</a>
+      </div>
+      <div class="stack">
+        <div class="eyebrow">Aircraft management</div>
+        <h2>All you have to do is fly</h2>
+        <p>Owning an aircraft is complicated. With cost-effective, total aircraft management you get personal attention as our client, whether you fly your own aircraft or we provide a crew.</p>
+        <p class="flag vedda">Owner portal (scheduling, squawks, statements for managed aircraft) is phase 2. Scope with Triston after launch.</p>
+        <a class="btn ghost" href="#contact" data-topic="Aircraft purchase or management" style="align-self:flex-start">Ask about management</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" id="v-about" hidden>
+  <section class="band">
+    <div class="wrap split">
+      <div class="stack">
+        <div class="eyebrow">Since 1997</div>
+        <h1>About Zone</h1>
+        <p class="lede">Since 1997, Zone Aviation has operated Northeast Ohio's top-performing flight school and aircraft management company. There's a reason we've graduated more pilots than anyone else in the area.</p>
+        <p class="flag">The "more pilots than anyone" line is from your current About page. Keep it? A real number (pilots trained, checkrides passed) would back it up.</p>
+      </div>
+      <img src="img/fly-zone-white.png" alt="Fly into the Zone! Safety, Experience, Results" style="max-width:340px;justify-self:center">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:28px">
+      <div class="stack"><div class="eyebrow">Two locations</div><h2>One experience at both airports</h2>
+        <p>Both schools have aircraft, experienced career instructors and staff, simulator training and direct ramp access. Train at whichever is closer.</p></div>
+      <div class="grid g2" id="aboutAirports"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap stack" style="gap:20px">
+      <div class="stack"><div class="eyebrow">Experience</div><h2>Our instructors</h2></div>
+      <p class="flag">Instructors go here on the About page, per your 11/23 note. Send each instructor's name, ratings and a line, and a short company history for the top of this page.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="alumni">
+    <div class="wrap stack" style="gap:24px">
+      <div class="stack"><div class="eyebrow">Results</div><h2>Zone Alumni</h2><p>Pilots who earned their wings at Zone.</p></div>
+      <p class="flag">Held until you have the pilot info: names, a photo, the certificate or career, a line from each, and their OK to post. Hidden at launch until then.</p>
+      <div class="grid g3">
+        <div class="alum"><div class="ph">PHOTO</div><h3>Pilot name</h3><div class="eyebrow">Private Pilot · KLPR</div><p class="fine">One line in their own words.</p></div>
+        <div class="alum"><div class="ph">PHOTO</div><h3>Pilot name</h3><div class="eyebrow">Commercial · Airline</div><p class="fine">One line in their own words.</p></div>
+        <div class="alum"><div class="ph">PHOTO</div><h3>Pilot name</h3><div class="eyebrow">Instrument · KBKL</div><p class="fine">One line in their own words.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="view" id="v-contact" hidden>
+  <section class="band">
+    <div class="wrap stack">
+      <div class="eyebrow">Contact</div>
+      <h1>Let's get you flying</h1>
+      <p class="lede">Send a request and we'll call you back. Prefer to talk now? Call either airport.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <form class="req" id="req" novalidate>
+        <label class="full" for="f-topic">What can we help with?
+          <select id="f-topic" name="topic">
+            <option>Discovery flight</option><option>Gift certificate</option><option>Flight training</option><option>Rental or checkout</option><option>Simulator time</option><option>Aircraft purchase or management</option><option>Youth Aviator Camp</option><option>Something else</option>
+          </select></label>
+        <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+        <label for="f-airport">Airport
+          <select id="f-airport" name="airport"><option>Either</option><option>KLPR · Elyria</option><option>KBKL · Cleveland</option></select></label>
+        <label class="full" for="f-msg">Anything else?<textarea id="f-msg" name="message" placeholder="Best time to call, number of passengers, gift recipient…"></textarea></label>
+        <div class="full row" style="align-items:center;justify-content:space-between"><span class="fine">We accept cash, check and card.</span><button class="btn" type="submit">Send request</button></div>
+        <div class="sent" id="sent" hidden></div>
+      </form>
+      <div class="stack" style="gap:20px">
+        <div class="card"><div class="eyebrow">Email</div><p style="font-size:1.15rem;font-weight:700;color:var(--navy)">info@zoneaviation.com</p><p class="fine">For both airports.</p></div>
+        <div class="grid" id="contactAirports" style="gap:20px"></div>
+        <p class="flag vedda">Form needs a live destination (info@zoneaviation.com) once hosting is picked. In this preview it doesn't send.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="stack"><img src="img/za-full-white-t.png" alt="Zone Aviation" style="width:170px"><p>Flight training, aircraft rental, sales and management in Northeast Ohio since 1997.</p><p style="font:500 .8rem var(--mono);letter-spacing:.14em;color:var(--sky)">SAFETY | EXPERIENCE | RESULTS</p></div>
+    <div><h4>Elyria · KLPR</h4><p>Lorain County Regional Airport<br>44050 Russia Road<br>Elyria, OH 44035<br><span style="color:#fff">(440) 322-3692</span></p></div>
+    <div><h4>Cleveland · KBKL</h4><p>Burke Lakefront Airport<br>1501 N Marginal Road #115<br>Cleveland, OH 44114<br><span style="color:#fff">(216) 333-1537</span></p><p style="margin-top:10px">info@zoneaviation.com</p></div>
+    <div class="legal">© Zone Aviation. Draft for review by Vedda Printing+.</div>
+  </div>
+</footer>
+
+<button class="review-toggle" id="reviewToggle" aria-pressed="true">Review notes: on</button>
+
+<script>
+const AIRPORTS=[
+ {code:'KLPR',city:'Elyria',name:'Lorain County Regional Airport',addr:'44050 Russia Road, Elyria, OH 44035',phone:'(440) 322-3692',mark:'img/lpr-white.png',hq:true,
+  rw:'RWY 7/25 · ILS · FBO + FUEL · 24/7',
+  text:'Our headquarters, with direct ramp access, hangars, a simulator training center and a large briefing room.'},
+ {code:'KBKL',city:'Cleveland',name:'Burke Lakefront Airport',addr:'1501 N Marginal Road #115, Cleveland, OH 44114',phone:'(216) 333-1537',mark:'img/bkl-white.png',
+  rw:'RWY 6L/24R · 6R/24L · TOWER · ILS · FBO + FUEL · 24/7',
+  text:'In the airport terminal building, with direct ramp access, a simulator training center and a large scenic briefing room on the lakefront.'}
+];
+function airportHTML(a,full){
+  const q=encodeURIComponent(a.name+' '+a.addr);
+  return `<div class="airport"><div class="top"><div><div class="code">${a.code}</div><div class="eyebrow" style="margin-top:8px">${a.city}${a.hq?' · Headquarters':''}</div></div><img class="mark" src="${a.mark}" alt=""></div>
+  <div class="body"><h3>${a.name}</h3><div class="rw">${a.rw}</div>${full?`<p>${a.text}</p>`:''}<p>${a.addr}</p><div class="phone">${a.phone}</div><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Directions →</a></div></div>`;
+}
+document.getElementById('homeAirports').innerHTML=AIRPORTS.map(a=>airportHTML(a,false)).join('');
+document.getElementById('aboutAirports').innerHTML=AIRPORTS.map(a=>airportHTML(a,true)).join('');
+document.getElementById('contactAirports').innerHTML=AIRPORTS.map(a=>airportHTML(a,false)).join('');
+
+const FLEET=[
+ ['N821BE','Piper Warrior II',1978,'KLPR','Garmin 430, G5 HSI, ADS-B',10,'217.70','197.70','n821be'],
+ ['N20958','Piper Warrior II',1978,'KLPR','Garmin 430 WAAS, G5 HSI, ADS-B',10,'217.70','197.70','n20958'],
+ ['N302AV','Piper Warrior II',1978,'KBKL','Garmin 430 WAAS, G5 HSI, ADS-B',10,'217.70','197.70','n302av'],
+ ['N2875B','Piper Warrior II',1979,'KLPR KBKL','Garmin 430, 696, G5, ADS-B, weather, traffic',10,'217.70','197.70','n2875b'],
+ ['N997SG','Piper Warrior II',1979,'KLPR KBKL','Garmin 430 WAAS, G5 HSI, ADS-B',10,'217.70','197.70','n997sg'],
+ ['N8333T','Piper Warrior II',1981,'KBKL','Garmin 430, G5 HSI, ADS-B',10,'217.70','197.70','n8333t'],
+ ['N8223B','Piper Arrow IV',1980,'KLPR KBKL','Garmin 530 WAAS, autopilot, ADS-B, traffic, Stormscope',11,'288.00','258.00','n8223b'],
+ ['N8596W','Piper Cherokee 235',1964,'KLPR KBKL','Garmin G650 WAAS, dual Garmin G5s, Garmin GFC 500 autopilot',12,'298.00','268.00',null],
+ ['N208GT','Cirrus SR20',2006,'KLPR','Avidyne PFD/MFD, dual Garmin 650 WAAS, autopilot, weather, traffic, IFR',11,'308.44','283.44','n208gt'],
+ ['N299JW','Cirrus SR22',2004,'KLPR','Avidyne PFD/MFD, dual Garmin 650 WAAS, autopilot, weather, traffic, IFR',18,'405.99','370.99','n299jw'],
+ ['N1531C','Cirrus SR22',2003,'KBKL','Avidyne PFD/MFD, dual Garmin 650 WAAS, autopilot, weather, traffic, IFR',18,'405.99','370.99','n1531c'],
+ ['N21ZA','Flight Design CTLS',2011,'KLPR','Glass panel, vertical speed, autopilot · Light sport, 2 seats',5,'171.70','161.70','n21za'],
+ ['N969MG','Beech Travel Air D95A',1964,'KLPR','Garmin 750 WAAS, S-Tec autopilot, ADS-B · Twin, 5 seats',20,'421.40','386.40','n969mg']
+];
+const fleetEl=document.getElementById('fleet');
+function renderFleet(f){
+  fleetEl.innerHTML=FLEET.filter(p=>f==='all'||p[3].includes(f)).map(([tail,type,yr,base,eq,gph,nm,m,img])=>`
+  <article class="plane"><div class="pic">${img?`<img src="img/${img}.jpg" alt="${type} ${tail}" loading="lazy">`:`<div class="nopic"><img src="img/za-full-white-t.png" alt="Zone Aviation"><span>Photo coming</span></div>`}</div>
+  <div class="meta"><div class="tail">${tail} · ${base.replace(' ',' + ')}</div><h3>${type}</h3>
+  <dl class="spec"><dt>Year</dt><dd>${yr}</dd><dt>Avionics</dt><dd>${eq}</dd><dt>Burn</dt><dd>${gph} GPH</dd></dl>
+  <div class="rates"><div><span>Non-member</span><strong>$${nm}</strong><small>per hour</small></div><div><span>Member</span><strong>$${m}</strong><small>per hour</small></div></div></div></article>`).join('');
+}
+renderFleet('all');
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderFleet(c.dataset.f);
+}));
+
+const FAQ=[
+ ['What type of aircraft will I fly?','An entry-level training aircraft such as a Piper Warrior. Other aircraft are available at additional cost. All of our training aircraft have dual controls, so both you and your instructor can fly.'],
+ ['May I bring a friend or family member?','Yes, a passenger can ride along for an additional cost. Each airplane has weight limits, so we\'ll need everyone\'s weight when you book.'],
+ ['Are there height or weight restrictions?','Yes, but we can accommodate most people with the right aircraft and instructor. Height is rarely an issue unless you\'re very tall; weight matters more depending on whether the airplane has two seats or four. Ask us if you have concerns.'],
+ ['Are reservations required?','Yes. Scheduling a few days to a week ahead is best, though we can sometimes fit in same-day requests.'],
+ ['What if the weather is bad?','We\'ll call you to reschedule. We fly year-round.'],
+ ['What if I don\'t want to fly the airplane myself?','You don\'t have to take the controls. Your instructor can fly the lesson as a demonstration, and we also offer sightseeing flights.']
+];
+document.getElementById('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const EST=[
+ {t:'Private Pilot',cols:['40-hour FAA minimum','50-hour Zone student average'],rows:[
+  ['Dual flight hours (Warrior rate, fuel and instruction)','25 hrs · $5,925','35 hrs · $8,295'],
+  ['Solo flight hours (Warrior rate and fuel)','15 hrs · $2,580','15 hrs · $2,580'],
+  ['Ground course with books and materials','$650','$650'],
+  ['Pilot supplies (headset, charts, fuel tester, logbook, books)','$500','$500'],
+  ['FAA knowledge test','$175','$175'],
+  ['FAA practical test examiner fee','$800','$800'],
+  ['Club annual membership','$600','$600'],
+  ['One-year unlimited simulator package','$800','$700']],tot:['$11,380','$14,400'],
+  note:'Estimate only. Actual time and cost vary with proficiency and how often and consistently you fly. All training is completed to the standard of proficiency and safety, not only to FAA minimum hours.'},
+ {t:'Instrument Rating',cols:['40-hour FAA minimum','50-hour Zone student average'],rows:[
+  ['Dual flight hours (Warrior rate, fuel and instruction)','20 hrs · $4,740','30 hrs · $7,110'],
+  ['Dual instruction in the simulator (20 hrs loggable)','20 hrs · $1,300','20 hrs · $1,300'],
+  ['One-year unlimited simulator package','$800','$800'],
+  ['Ground school with books and materials','$650','$650'],
+  ['FAA knowledge test','$175','$175'],
+  ['FAA practical test examiner fee','$800','$800']],tot:['$8,465','$10,835'],
+  note:'Estimate only. Actual time and cost vary with proficiency and how often and consistently you fly.'},
+ {t:'Commercial Pilot',cols:['Zone student average'],rows:[
+  ['Dual flight hours in the Piper Arrow (complex single, fuel and instruction)','10 hrs · $2,930'],
+  ['Ground instruction','15 hrs · $975'],
+  ['Books','$100'],
+  ['Club annual membership','$600'],
+  ['One-year unlimited simulator package (50 hrs loggable)','$800'],
+  ['FAA knowledge test','$175'],
+  ['FAA practical test examiner fee','$800']],tot:['$6,380'],
+  note:'Estimate only. The FAA minimum of 250 total logged hours is not included; this covers dual time only.'}
+];
+document.getElementById('estimates').innerHTML=EST.map(e=>`<details class="est"><summary>${e.t} estimate <span>${e.tot.join(' – ')}</span></summary><div class="inner"><div class="tbl"><table>
+ <thead><tr><th>Item</th>${e.cols.map(c=>`<th class="num">${c}</th>`).join('')}</tr></thead>
+ <tbody>${e.rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="num">${v}</td>`).join('')}</tr>`).join('')}
+ <tr class="total"><td>Estimated total</td>${e.tot.map(v=>`<td class="num">${v}</td>`).join('')}</tr></tbody></table></div><p class="fine">${e.note}</p></div></details>`).join('');
+
+/* routing */
+const VIEWS=['home','learn-to-fly','rent-own','about','contact'];
+let pendingJump=null;
+function show(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  VIEWS.forEach(n=>document.getElementById('v-'+n).hidden=(n!==v));
+  document.querySelectorAll('nav.main a:not(.btn)').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+  const t=pendingJump&&document.getElementById(pendingJump);pendingJump=null;
+  if(t)t.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+const nav=document.getElementById('mainNav'),menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  if(a.dataset.topic)document.getElementById('f-topic').value=a.dataset.topic;
+  if(a.dataset.jump)pendingJump=a.dataset.jump;
+  if(a.getAttribute('href')===location.hash){e.preventDefault();show();}
+});
+window.addEventListener('hashchange',show);show();
+
+document.getElementById('req').addEventListener('submit',e=>{
+  e.preventDefault();const s=document.getElementById('sent');
+  const name=document.getElementById('f-name').value.trim(),phone=document.getElementById('f-phone').value.trim();
+  if(!name||!phone){s.hidden=false;s.textContent='Add your name and a phone number so we can call you back.';return;}
+  s.hidden=false;s.textContent=`Preview only: on the live site this request (${document.getElementById('f-topic').value}) goes to info@zoneaviation.com and Zone calls ${name} back at ${phone}.`;
+});
+
+const rt=document.getElementById('reviewToggle');
+function setReview(on){document.body.classList.toggle('review',on);rt.setAttribute('aria-pressed',on);rt.textContent='Review notes: '+(on?'on':'off');try{localStorage.setItem('za-review',on?'1':'0')}catch(_){}}
+let initial=true;try{initial=localStorage.getItem('za-review')!=='0'}catch(_){}
+setReview(initial);rt.addEventListener('click',()=>setReview(!document.body.classList.contains('review')));
+</script>
+
+</body>
+</html>
