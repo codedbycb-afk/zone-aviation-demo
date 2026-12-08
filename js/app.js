@@ -534,10 +534,19 @@
   });
   $('#sent').setAttribute('role', 'status');
 
+  /* ---------------- gear: front / sleeve view toggle ---------------- */
+  $$('.gear-card').forEach(card => {
+    const btns = $$('.gear-toggle button', card), imgs = $$('.gear-views img', card);
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      btns.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j)));
+      imgs.forEach((im, j) => { im.hidden = i !== j; });
+    }));
+  });
+
   /* ---------------- scroll reveal ---------------- */
   if (motionOK() && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .12, rootMargin: '0px 0px -40px 0px'});
-    $$('main section:not(.hero) :is(.card, .airport, .tbl, details.est, .alum, .calc, .wx-grid, .path)').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+    $$('main section:not(.hero) :is(.card, .airport, .tbl, details.est, .alum, .calc, .wx-grid, .path, .gear-card, .gear-strip figure)').forEach(el => { el.classList.add('reveal'); io.observe(el); });
   }
 
   renderFleet(false);
