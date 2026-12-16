@@ -46,7 +46,7 @@
         <p class="lede">Northeast Ohio's flight school and aircraft management company since 1997. Train, rent and fly out of Lorain County Regional and Burke Lakefront.</p>
         <div class="row">
           <a class="btn" href="#contact" data-topic="Discovery flight" data-plan>Book a discovery flight</a>
-          <a class="btn ghost" href="#learn-to-fly">See training costs</a>
+          <a class="btn ghost" href="#learn-to-fly" data-jump="costs">See training costs</a>
         </div>
         <ul class="stats" aria-label="Zone Aviation at a glance">
           <li><b data-count="years">29</b><span>Years training pilots</span></li>
@@ -54,7 +54,7 @@
           <li><b data-count="airports">2</b><span>Home airports</span></li>
           <li><b data-count="sims">2</b><span>Simulators</span></li>
         </ul>
-        <p class="flag">Every number in this row comes from the site itself (since 1997, the fleet list, two airports, two simulators). Want a pilots-trained or checkrides-passed number here? Send it and we'll add it.</p>
+        <p class="flag">Every number in this row comes from your site (since 1997, the fleet list, two airports, two simulators). When your 2026 pilots-graduated and licenses-completed numbers are ready, we'll add them here.</p>
       </div>
       <figure class="route" aria-hidden="true">
         <svg viewBox="0 0 480 300" focusable="false">
@@ -97,7 +97,7 @@
         <h2>Your hub for flying in Northeast Ohio</h2>
       </div>
       <div class="grid g3">
-        <div class="card"><div class="eyebrow">Learn to fly</div><h3>Flight training</h3><p>Sport, private, instrument and commercial, with career instructors, a full-motion Redbird and a Level IV simulator, and King Schools ground school.</p><a class="more" href="#learn-to-fly">Training &amp; costs →</a></div>
+        <div class="card"><div class="eyebrow">Learn to fly</div><h3>Flight training</h3><p>Sport, private, instrument and commercial, with career instructors, a full-motion Redbird and a Level IV simulator, and King Schools ground school.</p><a class="more" href="#learn-to-fly" data-jump="costs">Training &amp; costs →</a></div>
         <div class="card"><div class="eyebrow">Rent</div><h3>Aircraft rental</h3><p>Thirteen ready-to-fly aircraft, from a light-sport CTLS and Piper Warriors to Cirrus SR22s and a twin-engine Travel Air.</p><a class="more" href="#rent-own">See the fleet →</a></div>
         <div class="card"><div class="eyebrow">Own</div><h3>Purchase &amp; management</h3><p>Certified Cirrus and Flight Design dealer. Buying, selling and total aircraft management, so all you do is fly.</p><a class="more" href="#rent-own" data-jump="own">Buy or manage →</a></div>
       </div>
@@ -129,6 +129,7 @@
         <div class="eyebrow">Your first lesson</div>
         <h2>15 minutes on the ground. 30 in the air. Your hands on the controls.</h2>
         <p>A discovery flight is a real lesson with an FAA Certificated Flight Instructor. Preflight the airplane, take off, and fly climbs, turns and descents while you see local landmarks from the air. It makes a great gift, too.</p>
+        <p class="price-line"><strong>$229</strong> plus tax. Call to schedule: <a href="tel:+14403223692">Elyria (440) 322-3692</a> · <a href="tel:+12163331537">Cleveland (216) 333-1537</a></p>
         <div class="row"><a class="btn" href="#contact" data-topic="Discovery flight" data-plan>Request a discovery flight</a><a class="btn ghost" href="#contact" data-topic="Gift certificate">Gift certificate</a></div>
       </div>
       <div class="photo"><img src="img/n821be.jpg" alt="Piper Warrior N821BE on the ramp"></div>
@@ -170,8 +171,8 @@
         <p>A discovery flight includes 15 minutes of pre- and post-flight instruction and 30 minutes flying with an FAA Certificated Flight Instructor (CFI). Your instructor first walks you through a preflight inspection, where you'll learn the airplane's parts and flight controls. Then it's time to fly.</p>
         <p>Once you're airborne, you'll fly basic maneuvers such as straight-and-level flight, climbs, descents and turns, all from the pilot's seat, and see local landmarks from the air. You can log the lesson in a pilot logbook (available for purchase), ask your instructor anything about training, and sign up for more lessons.</p>
         <p><strong>Gift certificates</strong> are available at both airports, and we can take your card over the phone and mail the certificate. Great for birthdays, holidays, graduations or just for fun.</p>
-        <div class="row"><a class="btn" href="#contact" data-topic="Discovery flight" data-plan>Request a discovery flight</a><a class="btn ghost" href="#contact" data-topic="Gift certificate">Request a gift certificate</a></div>
-        <p class="flag">Discovery flight price is not on the current site. Add it here, or keep "call for pricing"?</p>
+        <div class="card"><div class="eyebrow">Discovery flight</div><p class="price-big">$229 <small>plus tax</small></p><p>Call to schedule:</p><div class="row gap12"><a class="btn" href="tel:+14403223692">Elyria (440) 322-3692</a><a class="btn" href="tel:+12163331537">Cleveland (216) 333-1537</a></div></div>
+        <div class="row"><a class="btn ghost" href="#contact" data-topic="Discovery flight" data-plan>Or request a call back</a><a class="btn ghost" href="#contact" data-topic="Gift certificate">Request a gift certificate</a></div>
       </div>
       <div class="stack">
         <div class="photo"><img src="img/discovery.jpg" alt="Training aircraft at sunset"></div>
@@ -191,21 +192,20 @@
     </div>
   </section>
 
-  <section class="pt0">
+  <section class="pt0" id="costs" aria-labelledby="costTitle">
     <div class="wrap stack gap24">
-      <div class="stack"><div class="eyebrow">Training paths</div><h2>What will it cost?</h2>
-        <p>Cost depends on how often you fly and what kind of flying you want to do. Flying more often keeps the skills fresh; flying in clouds or professionally takes more training. All listed prices include applicable taxes.</p></div>
-      <div class="tbl" tabindex="0" role="region" aria-label="Training cost ranges by certificate"><table>
-        <thead><tr><th>I want to fly…</th><th>Certificate</th><th class="num">Low estimate</th><th class="num">High estimate</th><th>Time</th></tr></thead>
-        <tbody>
-          <tr><td>For fun, during the day, in good weather, with no more than one passenger</td><td><strong>Sport pilot</strong></td><td class="num">$10,000</td><td class="num">$14,000</td><td>1–2 months</td></tr>
-          <tr><td>For fun or business, with more passengers and in many more conditions</td><td><strong>Private pilot</strong></td><td class="num">$12,000</td><td class="num">$16,000</td><td>3–4 months</td></tr>
-          <tr><td>In clouds and other weather that isn't ideal</td><td><strong>Instrument rating</strong></td><td class="num">$8,000</td><td class="num">$12,000</td><td>As few as a couple of weeks</td></tr>
-          <tr><td>Professionally, as a flight instructor, airline pilot or other paid career</td><td><strong>Commercial pilot</strong></td><td class="num">$6,000</td><td class="num">$10,000</td><td>As few as a couple of weeks</td></tr>
-        </tbody></table></div>
-      <p class="flag">Waiting on your cost breakdown per license. Until then these are your old Costs page numbers, at the old Warrior rate. Keep or update? Two don't match on the current site: Private range starts at $12,000 but the itemized estimate below totals $11,380, and the simulator package is $800 in one column and $700 in the other.</p>
-      <div class="stack" id="estimates"></div>
-      <p><a class="btn ghost" href="#rent-own" data-jump="calc">Price your own hours with the 11/23 rates</a></p>
+      <div class="stack"><div class="eyebrow">Licenses &amp; costs</div><h2 id="costTitle">What will your license cost?</h2>
+        <p>Pick a license, then set the hours you expect to fly. Every pilot is different: the hours you already have, how often you fly and the aircraft you train in all change the total. Prices are before tax.</p></div>
+      <div class="filters" role="group" aria-label="Choose a license" id="licTabs"></div>
+      <form class="calc" id="tcForm" novalidate>
+        <fieldset id="tcFields"><legend class="sr-only">Your training</legend><noscript><p>Turn on JavaScript to price your license, or call either airport for a quote.</p></noscript></fieldset>
+        <div class="result" id="tcResult"></div>
+      </form>
+      <details class="est" id="tcFaa"></details>
+      <p class="flag">Built from your 12/14 cost breakdown. Your Private Pilot items add up to $13,715, but the total in your doc says $13,587. The calculator adds up the items. Which is right?</p>
+      <p class="flag">Multi-engine: your breakdown has dual instruction at $85/hr ($850 for 10 hrs), but the 11/23 rate sheet lists advanced and multi-engine instruction at $80/hr. Which is right? There's also no checkride fee in the multi-engine breakdown. Add one?</p>
+      <p class="flag">Sport Pilot isn't in your breakdown, so it's off this page for now. Leave it off, or send its numbers? Commercial single-engine and CFI show the FAA requirements and "call for a quote", per your note.</p>
+      <p><a class="btn ghost" href="#rent-own" data-jump="calc">Just renting? Use the rental &amp; membership calculator</a></p>
     </div>
   </section>
 
@@ -274,7 +274,7 @@
       <div class="fleet" id="fleet"></div>
       <div class="cmpbar" id="cmpBar" hidden><span id="cmpLabel">0 selected</span><span class="row gap12"><button class="btn ghost" type="button" id="cmpClear">Clear</button><button class="btn" type="button" id="cmpOpen">Compare</button></span></div>
       <div class="card inline">
-        <div class="stack gap6"><h3>Annual membership</h3><p>$600 a year for the Warriors and the CTLS, $800 for the Arrow, Cherokee 235, Cirrus and Travel Air. Members get the lower hourly rate.</p></div>
+        <div class="stack gap6"><h3>Annual membership</h3><p>A flat fee, billed yearly: $600 for the Warriors and the CTLS, $800 for the Arrow, Cherokee 235, Cirrus and Travel Air. Membership covers aircraft insurance through Zone and gets you the lower hourly rate. The simulator membership is separate.</p></div>
         <div class="row gap12"><a class="btn" href="https://www.flightcircle.com/v1/" target="_blank" rel="noopener noreferrer">Book online</a><a class="btn ghost" href="#contact" data-topic="Rental or checkout">Schedule a checkout</a></div>
       </div>
       <p class="flag vedda">"Book online" goes to Flight Circle. Swap in Zone's own Flight Circle link when Triston sends it.</p>
@@ -303,10 +303,9 @@
           </div>
           <p class="verdict" id="cVerdict"></p>
           <div class="tbl" tabindex="0" role="region" aria-label="Cost breakdown"><table><tbody id="cBreak"></tbody></table></div>
-          <p class="fine">Uses the 11/23 rate sheet: hourly wet rates (fuel surcharges included, subject to change), instruction rates and annual membership. Not a training quote: no examiner, test, ground-school or supply costs.</p>
+          <p class="fine">Uses the 11/23 rate sheet: hourly wet rates (fuel surcharges included, subject to change), instruction billed on top of the aircraft rate, and the flat yearly membership. Not a training quote: for that, see <a href="#learn-to-fly" data-jump="costs">Licenses &amp; costs</a>.</p>
         </div>
       </form>
-      <p class="flag">Calculator assumes instruction is billed on top of the aircraft rate and membership is a flat yearly fee, as the rate sheet reads. Right?</p>
     </div>
   </section>
 
@@ -319,6 +318,7 @@
           <tr><td><strong>Redbird AATD</strong><br><span class="fine">Full motion</span></td><td>KLPR</td><td>Certified for instrument and recurrent training. Avidyne, G1000 and analog panels.</td><td class="num">$85</td><td class="num">$75</td><td>1 year: $1,000 / $800</td></tr>
           <tr><td><strong>Precision Flight Controls AATD</strong><br><span class="fine">FAA Level IV</span></td><td>KBKL</td><td>Certified for instrument and recurrent training. Analog panel, Garmin 430.</td><td class="num">$85</td><td class="num">$75</td><td>1 month: $200 / $175<br>3 months: $300 / $275<br>6 months: $550 / $500</td></tr>
         </tbody></table></div>
+      <p><strong>Simulator membership</strong> is separate from the aircraft membership: $800 a year for members, $1,000 for non-members.</p>
       <p class="fine">Initial simulator checkout is one hour of instruction. Simulator time is available during airport hours.</p>
       <div class="stack mt12"><div class="eyebrow">Instruction</div><h2>Instruction rates</h2></div>
       <div class="tbl" tabindex="0" role="region" aria-label="Instruction rates"><table>
@@ -363,7 +363,7 @@
         <div class="eyebrow">Since 1997</div>
         <h1 tabindex="-1">About Zone</h1>
         <p class="lede">Since 1997, Zone Aviation has operated Northeast Ohio's top-performing flight school and aircraft management company. There's a reason we've graduated more pilots than anyone else in the area.</p>
-        <p class="flag">The "more pilots than anyone" line is from your current About page. Keep it? A real number (pilots trained, checkrides passed) would back it up.</p>
+        <p class="flag">The "more pilots than anyone" line is from your current About page. Your 2026 pilots-graduated and licenses-completed numbers will back it up here once they're ready.</p>
       </div>
       <img src="img/fly-zone-white.png" alt="Fly into the Zone! Safety, Experience, Results" class="about-mark">
     </div>
@@ -379,8 +379,8 @@
 
   <section class="pt0">
     <div class="wrap stack gap20">
-      <div class="stack"><div class="eyebrow">Experience</div><h2>Our instructors</h2></div>
-      <p class="flag">Instructors go here on the About page, per your 11/23 note. Send each instructor's name, ratings and a line, and a short company history for the top of this page.</p>
+      <div class="stack"><div class="eyebrow">Since 1997</div><h2>Our story</h2></div>
+      <p class="flag">Your company history goes here when it's ready. Instructors: since they change often, we can leave them off, or add a short list here that's easy to edit. Your call.</p>
     </div>
   </section>
 
@@ -403,7 +403,8 @@
         <h2 id="gearTitle">Fly into the Zone, then wear it</h2>
         <p>Zone apparel and drinkware are sold in store, not online. Stop by the front desk to see what's in stock and pick your size.</p>
       </div>
-      <p class="flag">These are the mockups Vedda made for you. Tell us what's actually on the shelf, at which airport, plus colors and sizes. Note: the Fly into the Zone tee back reads "KLPR - Lorain"; your rate sheet says Elyria.</p>
+      <p class="flag">These are the mockups Vedda made for you. Tell us what's actually on the shelf, at which airport, plus colors and sizes.</p>
+      <p class="flag vedda">Future shirt art reads "Lorain County Regional Airport" and "Cleveland Burke-Lakefront Airport" (Triston, 12/14). This tee mockup still shows the old "KLPR - Lorain" back.</p>
       <div class="grid gear-grid">
         <div class="gear-card">
           <div class="gear-views">
@@ -507,7 +508,7 @@
     </fieldset>
     <fieldset data-step="4" hidden><legend>Ready to send</legend>
       <dl class="summary" id="plSummary"></dl>
-      <p>Next, add your name and phone number on the request form and we'll call you back. Prefer to talk now? Call or email.</p>
+      <p>A discovery flight is $229 plus tax. Next, add your name and phone number on the request form and we'll call you back to schedule. Prefer to talk now? Call or email.</p>
       <div class="row" id="plContact"></div>
     </fieldset>
     <p class="err-msg" id="plErr" role="alert"></p>

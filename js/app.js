@@ -403,14 +403,93 @@
 
   /* ---------------- FAQ + estimates ---------------- */
   $('#faq').replaceChildren(...D.FAQ.map(([q, a]) => h('details', {name: 'faq'}, h('summary', {text: q}), h('p', {text: a}))));
-  $('#estimates').replaceChildren(...D.EST.map(e => h('details', {class: 'est'},
-    h('summary', null, e.t + ' estimate ', h('span', {text: e.tot.join(' – ')})),
-    h('div', {class: 'inner'},
-      h('div', {class: 'tbl', tabindex: '0', role: 'region', 'aria-label': e.t + ' estimate table'}, h('table', null,
-        h('thead', null, h('tr', null, h('th', {text: 'Item'}), ...e.cols.map(c => h('th', {class: 'num', text: c})))),
-        h('tbody', null, ...e.rows.map(r => h('tr', null, h('td', {text: r[0]}), ...r.slice(1).map(v => h('td', {class: 'num', text: v})))),
-          h('tr', {class: 'total'}, h('td', {text: 'Estimated total'}), ...e.tot.map(v => h('td', {class: 'num', text: v})))))),
-      h('p', {class: 'fine', text: e.note})))));
+
+  /* ---------------- licenses & costs calculator (Triston's 12/14 breakdown) ---------------- */
+  (function licenseCalc() {
+    const tabs = $('#licTabs'), fields = $('#tcFields'), result = $('#tcResult'), faaBox = $('#tcFaa');
+    if (!tabs) return;
+    const singles = FLEET.filter(p => p.tail !== 'N969MG');
+    const range = (lo, hi) => lo === hi ? money(lo) : `${money(lo)} – ${money(hi)}`;
+    const rnd = n => Math.round(n * 100) / 100;
+    const phones = () => D.AIRPORTS.map(a => h('a', {class: 'btn ghost', href: 'tel:' + a.tel, text: `${a.code} ${a.phone}`}));
+    let cur = null;
+
+    function faa(L) {
+      const f = L.faa;
+      faaBox.replaceChildren(
+        h('summary', null, 'What the FAA requires ', h('span', {text: f.min})),
+        h('div', {class: 'inner'},
+          f.rows.length ? h('div', {class: 'tbl', tabindex: '0', role: 'region', 'aria-label': L.t + ' FAA requirements'}, h('table', null,
+            h('thead', null, h('tr', null, h('th', {text: 'Requirement'}), h('th', {text: 'FAA minimum'}))),
+            h('tbody', null, ...f.rows.map(([k, v]) => h('tr', null, h('td', {text: k}), h('td', {text: v})))))) : null,
+          ...f.lists.map(([title, items]) => h('div', {class: 'stack gap6'}, h('h3', {class: 'tc-h', text: title}), h('ul', {class: 'tc-list'}, ...items.map(i => h('li', {text: i}))))),
+          f.note ? h('p', {class: 'fine', text: f.note}) : null,
+          h('p', {class: 'fine', text: 'Source: ' + f.reg + '.'})));
+    }
+
+    function build(L) {
+      cur = L;
+      $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lic === L.id)));
+      faa(L);
+      if (L.quote) {
+        fields.replaceChildren(h('legend', {class: 'sr-only', text: L.t}), h('p', {text: L.why}));
+        result.replaceChildren(h('p', {class: 'tc-total', text: 'Custom quote'}), h('p', {text: 'Call either airport:'}), h('div', {class: 'row gap12'}, ...phones()));
+        return;
+      }
+      const kids = [h('legend', {class: 'sr-only', text: L.t + ': your training'})];
+      if (L.aircraft === 'single') {
+        const sel = h('select', {id: 'tcAircraft'}, ...singles.map(p => h('option', {value: p.tail, text: `${p.type} ${p.tail} · ${money2(p.m)}/hr member`})));
+        kids.push(h('label', {for: 'tcAircraft'}, 'Aircraft', sel));
+      } else {
+        const p = FLEET.find(x => x.tail === L.aircraft);
+        kids.push(h('p', {class: 'fine', text: `Trains in the ${p.type} ${p.tail} at ${money2(p.m)}/hr member rate.`}));
+      }
+      L.hours.forEach((hr, i) => {
+        const id = 'tcH' + i;
+        kids.push(h('label', {for: id}, hr.label,
+          h('span', {class: 'rangebox'}, h('input', {type: 'range', id, min: hr.min, max: hr.max, step: 1, value: hr.def}), h('output', {class: 'big', id: id + 'Out', for: id, text: hr.def})),
+          h('small', {class: 'tc-hint', text: hr.hint})));
+      });
+      const opts = L.items.map((it, i) => [it, i]).filter(([it]) => it[3]);
+      if (opts.length) kids.push(h('fieldset', {class: 'tc-own'}, h('legend', {class: 'tc-h', text: 'Already have any of these? Untick them.'}),
+        ...opts.map(([it, i]) => h('label', {class: 'tc-check'}, h('input', {type: 'checkbox', id: 'tcI' + i, checked: true}), `${it[0]} · ${range(it[1], it[2])}`))));
+      fields.replaceChildren(...kids);
+      result.replaceChildren(
+        h('p', {class: 'eyebrow', text: 'Estimated total, before tax'}),
+        h('p', {class: 'tc-total', id: 'tcTotal', role: 'status'}),
+        h('div', {class: 'tbl', tabindex: '0', role: 'region', 'aria-label': L.t + ' cost breakdown'}, h('table', null, h('tbody', {id: 'tcBreak'}))),
+        h('p', {class: 'fine', text: 'Estimate only. Actual time and cost vary with proficiency and how often you fly. Aircraft at the member rate, with instruction billed on top. Prices are before tax and fuel surcharges are subject to change.'}),
+        h('a', {class: 'btn self-start', href: '#contact', 'data-topic': 'Flight training', text: 'Talk to us about your training'}));
+      update();
+    }
+
+    function update() {
+      const L = cur; if (!L || L.quote) return;
+      const p = L.aircraft === 'single' ? (FLEET.find(x => x.tail === ($('#tcAircraft') || {}).value) || singles[0]) : FLEET.find(x => x.tail === L.aircraft);
+      const rows = []; let lo = 0, hi = 0;
+      L.hours.forEach((hr, i) => {
+        const inp = $('#tcH' + i), n = Math.max(hr.min, Math.min(hr.max, Math.round(+inp.value || 0)));
+        $('#tcH' + i + 'Out').textContent = n;
+        const rate = hr.rate === 'aircraft' ? p.m : hr.rate, amt = rnd(n * rate);
+        rows.push([`${hr.label}: ${n} hrs × ${Number.isInteger(rate) ? money(rate) : money2(rate)}`, money(amt)]); lo += amt; hi += amt;
+      });
+      L.items.forEach((it, i) => {
+        if (it[3] && !$('#tcI' + i).checked) return;
+        const a = it[1] === 'fee' ? p.fee : it[1], b = it[2] === 'fee' ? p.fee : it[2];
+        rows.push([it[1] === 'fee' ? `${it[0]} (${p.type})` : it[0], range(a, b)]); lo += a; hi += b;
+      });
+      lo = rnd(lo); hi = rnd(hi);
+      $('#tcTotal').textContent = range(lo, hi) + ' + tax';
+      const r = (k, v, cls) => h('tr', cls ? {class: cls} : null, h('td', {text: k}), h('td', {class: 'num', text: v}));
+      $('#tcBreak').replaceChildren(...rows.map(([k, v]) => r(k, v)), r('Estimated total', range(lo, hi), 'total'));
+    }
+
+    tabs.replaceChildren(...D.LICENSES.map(L => h('button', {type: 'button', class: 'chip', 'aria-pressed': 'false', 'data-lic': L.id, text: L.t})));
+    tabs.addEventListener('click', e => { const b = e.target.closest('[data-lic]'); if (b) build(D.LICENSES.find(L => L.id === b.dataset.lic)); });
+    fields.addEventListener('input', update);
+    fields.addEventListener('change', update);
+    build(D.LICENSES[0]);
+  })();
 
   /* ---------------- dialogs ---------------- */
   let returnFocus = null;

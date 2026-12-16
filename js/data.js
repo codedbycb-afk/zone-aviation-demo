@@ -1,4 +1,4 @@
-// Site data. Every rate, aircraft and fact here is from the existing site / Zone's 11/23 rate sheet,
+// Site data. Every rate, aircraft and fact here is from the existing site / Zone's 11/23 rate sheet / Triston's 12/14 cost breakdown,
 // or (training path) from FAA 14 CFR Part 61. Nothing in this file is fetched or user-supplied.
 'use strict';
 window.ZA = Object.freeze({
@@ -40,6 +40,7 @@ window.ZA = Object.freeze({
     ['Advanced and multi-engine instruction', 80]
   ],
   FAQ: [
+    ['How much is a discovery flight?','$229 plus tax. Call either airport to schedule: Elyria (440) 322-3692 or Cleveland (216) 333-1537.'],
     ['What type of aircraft will I fly?','An entry-level training aircraft such as a Piper Warrior. Other aircraft are available at additional cost. All of our training aircraft have dual controls, so both you and your instructor can fly.'],
     ['May I bring a friend or family member?','Yes, a passenger can ride along for an additional cost. Each airplane has weight limits, so we\'ll need everyone\'s weight when you book.'],
     ['Are there height or weight restrictions?','Yes, but we can accommodate most people with the right aircraft and instructor. Height is rarely an issue unless you\'re very tall; weight matters more depending on whether the airplane has two seats or four. Ask us if you have concerns.'],
@@ -47,34 +48,62 @@ window.ZA = Object.freeze({
     ['What if the weather is bad?','We\'ll call you to reschedule. We fly year-round.'],
     ['What if I don\'t want to fly the airplane myself?','You don\'t have to take the controls. Your instructor can fly the lesson as a demonstration, and we also offer sightseeing flights.']
   ],
-  EST: [
-    {t:'Private Pilot',cols:['40-hour FAA minimum','50-hour Zone student average'],rows:[
-      ['Dual flight hours (Warrior rate, fuel and instruction)','25 hrs · $5,925','35 hrs · $8,295'],
-      ['Solo flight hours (Warrior rate and fuel)','15 hrs · $2,580','15 hrs · $2,580'],
-      ['Ground course with books and materials','$650','$650'],
-      ['Pilot supplies (headset, charts, fuel tester, logbook, books)','$500','$500'],
-      ['FAA knowledge test','$175','$175'],
-      ['FAA practical test examiner fee','$800','$800'],
-      ['Club annual membership','$600','$600'],
-      ['One-year unlimited simulator package','$800','$700']],tot:['$11,380','$14,400'],
-     note:'Estimate only. Actual time and cost vary with proficiency and how often and consistently you fly. All training is completed to the standard of proficiency and safety, not only to FAA minimum hours.'},
-    {t:'Instrument Rating',cols:['40-hour FAA minimum','50-hour Zone student average'],rows:[
-      ['Dual flight hours (Warrior rate, fuel and instruction)','20 hrs · $4,740','30 hrs · $7,110'],
-      ['Dual instruction in the simulator (20 hrs loggable)','20 hrs · $1,300','20 hrs · $1,300'],
-      ['One-year unlimited simulator package','$800','$800'],
-      ['Ground school with books and materials','$650','$650'],
-      ['FAA knowledge test','$175','$175'],
-      ['FAA practical test examiner fee','$800','$800']],tot:['$8,465','$10,835'],
-     note:'Estimate only. Actual time and cost vary with proficiency and how often and consistently you fly.'},
-    {t:'Commercial Pilot',cols:['Zone student average'],rows:[
-      ['Dual flight hours in the Piper Arrow (complex single, fuel and instruction)','10 hrs · $2,930'],
-      ['Ground instruction','15 hrs · $975'],
-      ['Books','$100'],
-      ['Club annual membership','$600'],
-      ['One-year unlimited simulator package (50 hrs loggable)','$800'],
-      ['FAA knowledge test','$175'],
-      ['FAA practical test examiner fee','$800']],tot:['$6,380'],
-     note:'Estimate only. The FAA minimum of 250 total logged hours is not included; this covers dual time only.'}
+  // Training costs per license: Triston Snezek's "Pilot License Cost Estimate" (Google Doc, emailed 12/14/2026).
+  // Amounts are before tax. Item: [label, low, high, optional]. 'fee' = the chosen aircraft's annual membership.
+  // Hours: rate 'aircraft' = the chosen aircraft's member rate (Warrior $197.70 x 50 hrs = the doc's $9,885).
+  // FAA facts are as Triston listed them, with the rule he cited.
+  LICENSES: [
+    {id:'private', t:'Private Pilot', aircraft:'single', docTotal:'$13,587 + tax',
+     hours:[
+       {label:'Flight hours', def:50, min:40, max:120, rate:'aircraft', hint:'FAA minimum is 40. Zone\'s estimate uses 50.'},
+       {label:'Instructor hours', def:15, min:0, max:60, rate:65, hint:'Instruction is billed on top of the aircraft rate.'}],
+     items:[
+       ['Annual membership','fee','fee',false],
+       ['Ground school kit',650,650,true],
+       ['Headset',400,400,true],
+       ['Warrior POH',20,20,true],
+       ['Warrior checklist',20,20,true],
+       ['Foggles',20,20,true],
+       ['Fuel strainer',20,20,true],
+       ['Medical exam',150,150,false],
+       ['Written test',175,175,false],
+       ['Checkride',800,800,false]],
+     faa:{min:'40 hours', reg:'14 CFR §§ 61.103, 61.105, 61.107 and 61.109',
+       rows:[['Total flight time','40 hours'],['Dual instruction','20 hours'],['Solo flight','10 hours'],['Cross-country dual','3 hours'],['Night training','3 hours'],['Instrument training','3 hours'],['Practical test preparation','3 hours']],
+       lists:[['Additional solo requirements',['5 hours solo cross-country.','One 150 NM solo cross-country flight, with full-stop landings at three points and one leg over 50 NM straight-line distance.','Three full-stop takeoffs and landings at a towered airport.']]]}},
+    {id:'instrument', t:'Instrument Rating', aircraft:'single', docTotal:'$15,560 + tax',
+     hours:[
+       {label:'PIC flight time', def:50, min:0, max:100, rate:'aircraft', hint:'The FAA requires 50 hours of cross-country PIC. Hours you already have bring this down.'},
+       {label:'CFII instruction', def:30, min:15, max:60, rate:75, hint:'FAA minimum is 15 hours with a CFII.'}],
+     items:[
+       ['Annual membership','fee','fee',false],
+       ['Simulator membership (member price)',800,800,true],
+       ['Ground school kit',650,650,true],
+       ['Materials',100,300,true],
+       ['Written test',175,175,false],
+       ['Checkride',800,1200,false]],
+     faa:{min:'40 instrument hours', reg:'14 CFR §61.65',
+       rows:[['Cross-country PIC time','50 hours'],['Cross-country PIC in airplane','10 hours'],['Total instrument time','40 hours'],['Instrument training with CFII','15 hours'],['Recent instrument training','3 hours within 2 calendar months of checkride']],
+       lists:[['Required instrument cross-country flight',['250 NM along airways or directed routing.','Conducted under IFR, with an IFR flight plan filed.','An instrument approach at each airport.','Three different types of approaches using navigation systems.']],
+              ['Additional requirements',['Hold at least a Private Pilot certificate, or apply concurrently.','Pass the Instrument Rating knowledge test.','Complete instrument ground training.','Receive the required endorsements.','Pass the Instrument Rating practical test.']]],
+       note:'Depending on the device and training program, approved simulator or aviation training device time can count toward the 40-hour requirement, within regulatory limits.'}},
+    {id:'commercial', t:'Commercial Single-Engine', quote:true,
+     why:'Cost depends on the hours you already have, so every commercial single-engine quote is built for the pilot. Call and we\'ll work it out with you.',
+     faa:{min:'250 hours total time', reg:'14 CFR §61.129(a)', rows:[],
+       lists:[['Required experience',['100 hours of pilot-in-command time.','50 hours of cross-country time.','20 hours of commercial flight training, covering the instrument, complex/TAA, cross-country and practical-test preparation requirements.','10 hours of instrument training.','10 hours in a complex, turbine-powered or qualifying technically advanced airplane.','Required solo/PIC cross-country and night experience.','Practical test preparation.']]]}},
+    {id:'multi', t:'Multi-Engine Add-On', aircraft:'N969MG', docTotal:'$5,514',
+     hours:[
+       {label:'Dual instruction', def:10, min:0, max:30, rate:85, hint:'Instruction is billed on top of the aircraft rate.'},
+       {label:'Aircraft rental', def:10, min:0, max:30, rate:'aircraft', hint:'The FAA sets no hour minimum. Our program uses the simulator heavily for multi-engine training.'}],
+     items:[['Annual membership','fee','fee',false]],
+     faa:{min:'No hour requirement', reg:'Commercial MEL add-on', rows:[],
+       lists:[['To add the rating',['Hold the appropriate existing pilot certificate.','Complete the required multi-engine training.','Receive an instructor endorsement for the practical test.','Pass the Commercial MEL practical test.']]]}},
+    {id:'cfi', t:'Flight Instructor (CFI)', quote:true,
+     why:'CFI training is built around the pilot. Call and we\'ll put together your plan and quote.',
+     faa:{min:'15 hours PIC in category/class', reg:'14 CFR §§ 61.183, 61.185 and 61.187',
+       rows:[['Minimum age','18'],['Pilot certificate','Commercial or ATP'],['Aircraft rating','Appropriate airplane category/class'],['Instrument rating','Required for airplane instructor rating'],['PIC experience','15 hours in applicable category/class'],['Ground training','Fundamentals of Instruction'],['Knowledge tests','FOI and the appropriate Flight Instructor test'],['Practical test','CFI practical test']],
+       lists:[['Knowledge areas',['Fundamentals of Instruction (FOI).','The learning process, effective teaching methods, and student evaluation and testing.','Lesson planning and course development.','Technical subject areas: private and commercial pilot knowledge.','Instructional proficiency in flight maneuvers.']]],
+       note:'An initial airplane CFI applicant must also show instructional proficiency in stall awareness, spin entry, spins and spin recovery, with the training and endorsement. Part 61 sets no separate minimum flight hours for CFI training beyond the 15-hour PIC eligibility requirement.'}}
   ],
   // Path to Private Pilot. Zone facts are from this site; FAA facts cite the rule they come from.
   PATH: [
@@ -93,6 +122,6 @@ window.ZA = Object.freeze({
     {tab:'Written', title:'FAA knowledge test', body:'The FAA written exam, taken at a testing center. Ground school prepares you for it and gives you the endorsement to sit it.',
      facts:['You need an endorsement from your instructor or a home-study course to take it.','The passing score is 70%.'], src:'14 CFR 61.35'},
     {tab:'Checkride', title:'Checkride', body:'The practical test with an FAA examiner: an oral exam on the ground, then a flight. Pass it and you are a private pilot.',
-     facts:['At least 40 hours total flight time. Zone students average about 50 (see the estimate below).','3 hours of checkride prep with your instructor in the 2 calendar months before the test.','You must be at least 17.'], src:'14 CFR 61.103, 61.109(a)'}
+     facts:['At least 40 hours total flight time. Zone students average about 50 (see the cost calculator below).','3 hours of checkride prep with your instructor in the 2 calendar months before the test.','You must be at least 17.'], src:'14 CFR 61.103, 61.109(a)'}
   ]
 });
