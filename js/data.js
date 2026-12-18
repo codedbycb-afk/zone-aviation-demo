@@ -48,12 +48,13 @@ window.ZA = Object.freeze({
     ['What if the weather is bad?','We\'ll call you to reschedule. We fly year-round.'],
     ['What if I don\'t want to fly the airplane myself?','You don\'t have to take the controls. Your instructor can fly the lesson as a demonstration, and we also offer sightseeing flights.']
   ],
-  // Training costs per license: Triston Snezek's "Pilot License Cost Estimate" (Google Doc, emailed 12/14/2026).
+  // Training costs per license: Triston Snezek's "Pilot License Cost Estimate" (Google Doc, emailed 12/14/2026),
+  // confirmed 12/18: Private = $13,715 (sum of items), multi-engine instruction $80/hr, checkride about $1,000, no Sport Pilot.
   // Amounts are before tax. Item: [label, low, high, optional]. 'fee' = the chosen aircraft's annual membership.
   // Hours: rate 'aircraft' = the chosen aircraft's member rate (Warrior $197.70 x 50 hrs = the doc's $9,885).
   // FAA facts are as Triston listed them, with the rule he cited.
   LICENSES: [
-    {id:'private', t:'Private Pilot', aircraft:'single', docTotal:'$13,587 + tax',
+    {id:'private', t:'Private Pilot', aircraft:'single', docTotal:'$13,715 + tax',
      hours:[
        {label:'Flight hours', def:50, min:40, max:120, rate:'aircraft', hint:'FAA minimum is 40. Zone\'s estimate uses 50.'},
        {label:'Instructor hours', def:15, min:0, max:60, rate:65, hint:'Instruction is billed on top of the aircraft rate.'}],
@@ -91,11 +92,11 @@ window.ZA = Object.freeze({
      why:'Cost depends on the hours you already have, so every commercial single-engine quote is built for the pilot. Call and we\'ll work it out with you.',
      faa:{min:'250 hours total time', reg:'14 CFR §61.129(a)', rows:[],
        lists:[['Required experience',['100 hours of pilot-in-command time.','50 hours of cross-country time.','20 hours of commercial flight training, covering the instrument, complex/TAA, cross-country and practical-test preparation requirements.','10 hours of instrument training.','10 hours in a complex, turbine-powered or qualifying technically advanced airplane.','Required solo/PIC cross-country and night experience.','Practical test preparation.']]]}},
-    {id:'multi', t:'Multi-Engine Add-On', aircraft:'N969MG', docTotal:'$5,514',
+    {id:'multi', t:'Multi-Engine Add-On', aircraft:'N969MG', docTotal:'$6,464', // 12/18: $80/hr (rate sheet) + checkride ~$1,000
      hours:[
-       {label:'Dual instruction', def:10, min:0, max:30, rate:85, hint:'Instruction is billed on top of the aircraft rate.'},
+       {label:'Dual instruction', def:10, min:0, max:30, rate:80, hint:'Instruction is billed on top of the aircraft rate.'},
        {label:'Aircraft rental', def:10, min:0, max:30, rate:'aircraft', hint:'The FAA sets no hour minimum. Our program uses the simulator heavily for multi-engine training.'}],
-     items:[['Annual membership','fee','fee',false]],
+     items:[['Annual membership','fee','fee',false],['Checkride (about $1,000; varies by examiner)',1000,1000,false]],
      faa:{min:'No hour requirement', reg:'Commercial MEL add-on', rows:[],
        lists:[['To add the rating',['Hold the appropriate existing pilot certificate.','Complete the required multi-engine training.','Receive an instructor endorsement for the practical test.','Pass the Commercial MEL practical test.']]]}},
     {id:'cfi', t:'Flight Instructor (CFI)', quote:true,
