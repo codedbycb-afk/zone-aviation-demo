@@ -26,7 +26,7 @@ window.ZA = Object.freeze({
     ['N997SG','Piper Warrior II',1979,'KLPR KBKL','Garmin 430 WAAS, G5 HSI, ADS-B',10,217.70,197.70,'n997sg',600],
     ['N8333T','Piper Warrior II',1981,'KBKL','Garmin 430, G5 HSI, ADS-B',10,217.70,197.70,'n8333t',600],
     ['N8223B','Piper Arrow IV',1980,'KLPR KBKL','Garmin 530 WAAS, autopilot, ADS-B, traffic, Stormscope',11,288.00,258.00,'n8223b',800],
-    ['N8596W','Piper Cherokee 235',1964,'KLPR KBKL','Garmin G650 WAAS, dual Garmin G5s, Garmin GFC 500 autopilot',12,298.00,268.00,null,800],
+    ['N8596W','Piper Cherokee 235',1964,'KLPR KBKL','Garmin G650 WAAS, dual Garmin G5s, Garmin GFC 500 autopilot',12,298.00,268.00,'n8596w',800,'Photo: Chrisjake / JetPhotos'],
     ['N208GT','Cirrus SR20',2006,'KLPR','Avidyne PFD/MFD, dual Garmin 650 WAAS, autopilot, weather, traffic, IFR',11,308.44,283.44,'n208gt',800],
     ['N299JW','Cirrus SR22',2004,'KLPR','Avidyne PFD/MFD, dual Garmin 650 WAAS, autopilot, weather, traffic, IFR',18,405.99,370.99,'n299jw',800],
     ['N1531C','Cirrus SR22',2003,'KBKL','Avidyne PFD/MFD, dual Garmin 650 WAAS, autopilot, weather, traffic, IFR',18,405.99,370.99,'n1531c',800],

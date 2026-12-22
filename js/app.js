@@ -262,7 +262,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) fly(); });
 
   /* ---------------- fleet: filter, sort, compare ---------------- */
-  const FLEET = D.FLEET.map(([tail, type, year, base, eq, gph, nm_, m, img, fee]) => ({tail, type, year, base, eq, gph, nm: nm_, m, img, fee,
+  const FLEET = D.FLEET.map(([tail, type, year, base, eq, gph, nm_, m, img, fee, credit]) => ({tail, type, year, base, eq, gph, nm: nm_, m, img, fee, credit,
     breakEven: Math.ceil(fee / (nm_ - m))}));
   const fleetState = {f: 'all', sort: 'list', picked: new Set()};
   let fleetVT = null;
@@ -274,7 +274,8 @@
     cb.disabled = !picked && fleetState.picked.size >= 3;
     const art = h('article', {class: 'plane' + (picked ? ' picked' : ''), 'data-tail': p.tail},
       h('div', {class: 'pic'}, p.img ? h('img', {src: `img/${p.img}.jpg`, alt: `${p.type} ${p.tail}`, loading: 'lazy', width: 1400, height: 933})
-        : h('div', {class: 'nopic'}, h('img', {src: 'img/za-full-white-t.png', alt: 'Zone Aviation'}), h('span', {text: 'Photo coming'}))),
+        : h('div', {class: 'nopic'}, h('img', {src: 'img/za-full-white-t.png', alt: 'Zone Aviation'}), h('span', {text: 'Photo coming'})),
+        p.credit ? h('span', {class: 'credit', text: p.credit}) : null),
       h('div', {class: 'meta'},
         h('div', {class: 'tail', text: `${p.tail} · ${p.base.replace(' ', ' + ')}`}), h('h3', {text: p.type}),
         h('dl', {class: 'spec'}, h('dt', {text: 'Year'}), h('dd', {text: p.year}), h('dt', {text: 'Avionics'}), h('dd', {text: p.eq}), h('dt', {text: 'Burn'}), h('dd', {text: p.gph + ' GPH'})),
