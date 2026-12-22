@@ -14,7 +14,7 @@ window.ZA = Object.freeze({
      text:'In the airport terminal building, with direct ramp access, a simulator training center and a large scenic briefing room on the lakefront.'}
   ],
   EMAIL: 'info@zoneaviation.com',
-  SINCE: 1997,
+  SINCE: 2007,
   SIMULATORS: 2,
   // [tail, type, year, base(s), avionics, gph, non-member $/hr, member $/hr, photo, annual membership $]
   // Membership: "$600 a year for the Warriors and the CTLS, $800 for the Arrow, Cherokee 235, Cirrus and Travel Air."
