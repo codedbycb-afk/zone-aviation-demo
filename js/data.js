@@ -49,7 +49,7 @@ window.ZA = Object.freeze({
     ['What if I don\'t want to fly the airplane myself?','You don\'t have to take the controls. Your instructor can fly the lesson as a demonstration, and we also offer sightseeing flights.']
   ],
   // Training costs per license: Triston Snezek's "Pilot License Cost Estimate" (Google Doc, emailed 12/14/2026),
-  // confirmed 12/18: Private = $13,715 (sum of items), multi-engine instruction $80/hr, checkride about $1,000, no Sport Pilot.
+  // confirmed 12/18: Private = $13,715 (sum of items; $13,615 after the King kit went to $550 on 12/23), multi-engine instruction $80/hr, checkride about $1,000, no Sport Pilot.
   // Amounts are before tax. Item: [label, low, high, optional]. 'fee' = the chosen aircraft's annual membership.
   // Hours: rate 'aircraft' = the chosen aircraft's member rate (Warrior $197.70 x 50 hrs = the doc's $9,885).
   // FAA facts are as Triston listed them, with the rule he cited.
@@ -60,7 +60,7 @@ window.ZA = Object.freeze({
        {label:'Instructor hours', def:15, min:0, max:60, rate:65, hint:'Instruction is billed on top of the aircraft rate.'}],
      items:[
        ['Annual membership','fee','fee',false],
-       ['Ground school kit',650,650,true],
+       ['King Schools kit + E6B, plotter, logbook, Zone flight bag, XC charts',550,550,true],
        ['Headset',400,400,true],
        ['Warrior POH',20,20,true],
        ['Warrior checklist',20,20,true],
@@ -79,7 +79,7 @@ window.ZA = Object.freeze({
      items:[
        ['Annual membership','fee','fee',false],
        ['Simulator membership (member price)',800,800,true],
-       ['Ground school kit',650,650,true],
+       ['King Schools kit + E6B, plotter, logbook, Zone flight bag, XC charts',550,550,true],
        ['Materials',100,300,true],
        ['Written test',175,175,false],
        ['Checkride',800,1200,false]],
@@ -108,7 +108,7 @@ window.ZA = Object.freeze({
   ],
   // Path to Private Pilot. Zone facts are from this site; FAA facts cite the rule they come from.
   PATH: [
-    {tab:'Discovery', title:'Discovery flight', body:'Your first real lesson: 15 minutes of pre- and post-flight instruction and 30 minutes flying with an FAA Certificated Flight Instructor. You fly climbs, turns and descents yourself.',
+    {tab:'Discovery', title:'Discovery flight', body:'Your first real lesson: 15 minutes of pre- and post-flight instruction and an hour flying with an FAA Certificated Flight Instructor. You fly climbs, turns and descents yourself.',
      facts:['Log it in a pilot logbook: it is your first lesson.','Ask your instructor anything about training.'], src:'Zone Aviation discovery flight'},
     {tab:'Medical', title:'Medical and student certificate', body:'See an FAA Aviation Medical Examiner for a medical certificate, and apply for your student pilot certificate with your instructor.',
      facts:['A third-class medical certificate is the minimum for student and private pilots.','You must be at least 16 to fly an airplane solo.'], src:'14 CFR 61.23, 61.83'},
